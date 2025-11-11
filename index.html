@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MindWell Platform - Interactive Digital Mental Health Blueprint" />
+  <title>MindWell Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fdf2f8 0%, #eef2ff 40%, #ecfeff 70%, #e0f2fe 100%);
+    }
+    .gradient-bg {
+      background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.35), transparent 55%),
+        radial-gradient(circle at center, rgba(236, 72, 153, 0.2), transparent 65%),
+        radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.38), transparent 60%);
+    }
+    .glow {
+      box-shadow: 0 16px 45px rgba(59, 130, 246, 0.28);
+    }
+    .vibrant-card {
+      background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(240, 249, 255, 0.88));
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      box-shadow: 0 18px 40px -18px rgba(79, 70, 229, 0.35);
+    }
+    .vibrant-section {
+      position: relative;
+      overflow: hidden;
+    }
+    .vibrant-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.12), transparent 55%),
+        radial-gradient(circle at bottom left, rgba(236, 72, 153, 0.12), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .vibrant-section > * {
+      position: relative;
+      z-index: 1;
+    }
+    .flow-step:hover {
+      transform: translateY(-4px) scale(1.02);
+      transition: transform 150ms ease, box-shadow 150ms ease;
+      box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.2);
+    }
+    .chat-container {
+      background-image: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(16, 185, 129, 0.15));
+    }
+    .chat-scroll {
+      scrollbar-width: thin;
+    }
+    .tab-button[aria-selected="true"] {
+      background-color: rgba(59, 130, 246, 0.1);
+      border-color: rgba(59, 130, 246, 0.2);
+      color: rgb(37, 99, 235);
+      font-weight: 600;
+    }
+    .tab-panel[hidden] {
+      display: none;
+    }
+    .bubble-user {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(14, 165, 233, 0.9));
+      color: white;
+    }
+    .bubble-ai {
+      background: white;
+      color: rgb(15, 23, 42);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <header class="gradient-bg">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+      <div class="flex items-center gap-3">
+        <div class="rounded-full bg-blue-500/90 p-2 text-white shadow-lg shadow-blue-500/40">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m6-6H6" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-blue-500">MindWell Platform</p>
+          <h1 class="text-2xl font-semibold text-slate-900">Digital Mental Health Blueprint</h1>
+        </div>
+      </div>
+      <div class="hidden items-center gap-4 text-sm font-medium text-slate-600 md:flex">
+        <a href="#assistant" class="hover:text-blue-500">AI Assistant</a>
+        <a href="#quiz" class="hover:text-blue-500">Assessment</a>
+        <a href="#directory" class="hover:text-blue-500">Directory</a>
+        <a href="#compliance" class="hover:text-blue-500">Compliance</a>
+        <a href="#vendors" class="hover:text-blue-500">Vendors</a>
+        <a href="#journey" class="hover:text-blue-500">Journey</a>
+      </div>
+    </nav>
+    <section class="mx-auto max-w-6xl px-6 pb-16">
+      <div class="rounded-3xl bg-gradient-to-br from-white/90 via-blue-50/90 to-fuchsia-50/80 p-8 shadow-xl shadow-blue-200/50 backdrop-blur">
+        <div class="grid gap-8 md:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <span class="inline-flex items-center rounded-full bg-gradient-to-r from-blue-500/20 via-purple-500/10 to-pink-500/20 px-3 py-1 text-xs font-medium uppercase tracking-wider text-blue-600">Prototype · Static SPA</span>
+            <h2 class="mt-6 text-3xl font-semibold text-slate-900 md:text-4xl">Empowering mind health journeys through vibrant interactive storytelling.</h2>
+            <p class="mt-4 text-lg text-slate-600">MindWell is a non-clinical, educational experience combining conversational support, mood check-ins, care navigation, and compliance insights—crafted for awareness and design exploration.</p>
+            <div class="mt-6 flex flex-wrap items-center gap-4">
+              <span class="inline-flex items-center gap-2 rounded-full bg-emerald-100/70 px-4 py-2 text-sm font-medium text-emerald-600"><span class="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>Static-first blueprint</span>
+              <span class="inline-flex items-center gap-2 rounded-full bg-blue-100/70 px-4 py-2 text-sm font-medium text-blue-600"><span class="inline-block h-2 w-2 rounded-full bg-blue-500"></span>AI-guided UI</span>
+              <span class="inline-flex items-center gap-2 rounded-full bg-rose-100/70 px-4 py-2 text-sm font-medium text-rose-600"><span class="inline-block h-2 w-2 rounded-full bg-rose-500"></span>Compliance-ready storytelling</span>
+            </div>
+            <p class="mt-8 rounded-2xl border border-blue-200/80 bg-gradient-to-r from-blue-50/80 via-sky-50/90 to-indigo-50/80 p-4 text-sm text-blue-700 shadow-lg shadow-blue-100/50">Disclaimer: MindWell is a conceptual prototype and does not provide medical diagnoses or emergency support. For clinical care, please consult licensed professionals.</p>
+          </div>
+          <div class="relative">
+            <div class="absolute -left-6 top-6 h-10 w-10 rounded-2xl bg-blue-100" aria-hidden="true"></div>
+            <div class="absolute -right-6 bottom-6 h-16 w-16 rounded-[36px] bg-emerald-100" aria-hidden="true"></div>
+            <div class="glow relative h-full rounded-3xl bg-white p-6">
+              <div class="flex h-full flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <p class="text-sm font-semibold text-slate-900">Today&#39;s Pulse</p>
+                    <span id="mood-summary-label" class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-700">Balanced</span>
+                  </div>
+                  <canvas id="mood-chart" class="mt-4"></canvas>
+                </div>
+                <div class="mt-6 rounded-2xl bg-slate-50 p-4 text-sm text-slate-600">
+                  <h3 class="text-base font-semibold text-slate-800">Quick Snapshot</h3>
+                  <p class="mt-2">Explore how conversational design, empathetic prompts, and curated resources can nurture mindful digital experiences.</p>
+                  <button id="start-assessment" class="mt-4 inline-flex items-center gap-2 rounded-full bg-blue-500 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-600">Begin assessment</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-24 px-6 pb-24">
+    <section id="assistant" class="scroll-mt-24">
+      <div class="grid gap-8 md:grid-cols-[0.7fr_1.3fr]">
+        <div>
+          <h2 class="text-2xl font-semibold text-slate-900">AI Conversational Assistant</h2>
+          <p class="mt-3 text-slate-600">Simulated, non-clinical assistant for empathetic guidance. Designed to surface hospital insights, self-care tips, and contextual links, and synthesize mindful replies without relying on external web searches.</p>
+          <ul class="mt-5 space-y-3 text-sm text-slate-600">
+            <li class="flex items-start gap-2"><span class="mt-1 h-2 w-2 rounded-full bg-blue-400"></span>Displays chat bubbles for each exchange (REQ-1).</li>
+            <li class="flex items-start gap-2"><span class="mt-1 h-2 w-2 rounded-full bg-blue-400"></span>Responds with curated hospital details when matched (REQ-2).</li>
+            <li class="flex items-start gap-2"><span class="mt-1 h-2 w-2 rounded-full bg-blue-400"></span>Crafts supportive AI-generated reflections when it cannot locate a direct match (REQ-3).</li>
+          </ul>
+        </div>
+        <div class="chat-container rounded-3xl border border-slate-200/80 p-6 shadow-xl shadow-blue-200/60">
+          <div id="chat-log" class="chat-scroll flex h-80 flex-col gap-4 overflow-y-auto rounded-2xl bg-white/70 p-4 text-sm text-slate-700" aria-live="polite"></div>
+          <form id="chat-form" class="mt-4 flex items-center gap-3" autocomplete="off">
+            <label for="chat-input" class="sr-only">Ask MindWell</label>
+            <input id="chat-input" type="text" placeholder="Ask about local support, self-care, or compliance..." class="w-full rounded-full border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" required />
+            <button type="submit" class="rounded-full bg-blue-500 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-blue-600">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="scroll-mt-24">
+      <div class="vibrant-section rounded-3xl bg-white/90 p-8 shadow-xl shadow-blue-100/40 backdrop-blur">
+        <div class="md:flex md:items-center md:justify-between">
+          <div>
+            <h2 class="text-2xl font-semibold text-slate-900">Mood Reflection Quiz</h2>
+            <p class="mt-2 text-slate-600">Five quick check-in questions to estimate your current wellness snapshot. Responses guide a non-diagnostic mood score (REQ-4, REQ-5).</p>
+          </div>
+          <button id="restart-quiz" class="mt-6 inline-flex items-center gap-2 rounded-full border border-blue-200 px-4 py-2 text-sm font-medium text-blue-600 hover:bg-blue-50 md:mt-0">Restart</button>
+        </div>
+        <div id="quiz-container" class="mt-6 space-y-6"></div>
+        <div id="quiz-result" class="mt-8 rounded-2xl border border-slate-200 bg-slate-50/80 p-6 shadow-inner" hidden>
+          <h3 class="text-lg font-semibold text-slate-900">Mood Snapshot</h3>
+          <div id="quiz-feedback" class="mt-2 space-y-3 text-slate-600"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="directory" class="scroll-mt-24">
+      <div class="grid gap-8 md:grid-cols-[1fr_1.1fr]">
+        <div class="vibrant-card rounded-3xl p-8 backdrop-blur">
+          <h2 class="text-2xl font-semibold text-slate-900">Professional Directory</h2>
+          <p class="mt-3 text-slate-600">Curated discovery for stakeholders assessing potential clinical partners (REQ-7). Each profile includes quick context and booking links (REQ-8).</p>
+          <div class="mt-6 space-y-4">
+            <label class="block text-sm font-medium text-slate-700" for="directory-filter">Focus Area</label>
+            <select id="directory-filter" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
+              <option value="all">All specializations</option>
+              <option value="therapy">Therapy &amp; Counseling</option>
+              <option value="psychiatry">Psychiatry</option>
+              <option value="telehealth">Telehealth Platforms</option>
+            </select>
+            <button id="request-location" class="w-full rounded-xl bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/40 transition hover:scale-[1.01] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-400">Enable location-aware matches</button>
+            <p id="location-status" class="text-xs font-medium uppercase tracking-wider text-blue-500">Location recommendation: awaiting permission</p>
+          </div>
+        </div>
+        <div id="directory-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <section id="compliance" class="scroll-mt-24 rounded-3xl bg-white/95 p-8 shadow-xl shadow-blue-100/40 backdrop-blur">
+      <div class="md:flex md:items-start md:justify-between">
+        <div class="max-w-xl">
+          <h2 class="text-2xl font-semibold text-slate-900">Compliance Strategy Visualization</h2>
+          <p class="mt-2 text-slate-600">Layered safeguards across HIPAA, GDPR, and India&#39;s DPDPA. Toggle tabs to review the simulated blueprint (REQ-9).</p>
+        </div>
+        <div class="mt-6 grid grid-cols-3 gap-3 md:mt-0 md:max-w-md">
+          <button class="tab-button rounded-2xl border border-slate-200 px-4 py-3 text-sm font-medium text-slate-600" data-tab="hipaa" aria-controls="hipaa-panel" aria-selected="true">HIPAA</button>
+          <button class="tab-button rounded-2xl border border-slate-200 px-4 py-3 text-sm font-medium text-slate-600" data-tab="gdpr" aria-controls="gdpr-panel" aria-selected="false">GDPR</button>
+          <button class="tab-button rounded-2xl border border-slate-200 px-4 py-3 text-sm font-medium text-slate-600" data-tab="dpdpa" aria-controls="dpdpa-panel" aria-selected="false">DPDPA</button>
+        </div>
+      </div>
+      <div class="mt-8 space-y-6">
+        <div id="hipaa-panel" class="tab-panel rounded-2xl border border-slate-200 bg-slate-50 p-6">
+          <h3 class="text-lg font-semibold text-slate-900">HIPAA Simulation</h3>
+          <ul class="mt-3 space-y-2 text-sm text-slate-600">
+            <li>• Minimum necessary principle: only aggregate insights stored locally.</li>
+            <li>• Governs prototype disclaimers &amp; consent modals.</li>
+            <li>• Encryption ready: Illustrative AES-256 mention for future builds.</li>
+          </ul>
+        </div>
+        <div id="gdpr-panel" class="tab-panel rounded-2xl border border-slate-200 bg-slate-50 p-6" hidden>
+          <h3 class="text-lg font-semibold text-slate-900">GDPR Simulation</h3>
+          <ul class="mt-3 space-y-2 text-sm text-slate-600">
+            <li>• Visualizes user rights, subject access workflow, and data minimization.</li>
+            <li>• Prototyped cookie-less analytics, purposeful consent copy.</li>
+            <li>• Clear data retention timeline displayed below.</li>
+          </ul>
+        </div>
+        <div id="dpdpa-panel" class="tab-panel rounded-2xl border border-slate-200 bg-slate-50 p-6" hidden>
+          <h3 class="text-lg font-semibold text-slate-900">DPDPA Simulation</h3>
+          <ul class="mt-3 space-y-2 text-sm text-slate-600">
+            <li>• India-specific data fiduciary commitments and data principal rights.</li>
+            <li>• Emphasizes consent revocation and grievance redressal workflows.</li>
+            <li>• Cross-border transfer guidance for future integrations.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="vendors" class="scroll-mt-24">
+      <div class="vibrant-card rounded-3xl p-8 backdrop-blur">
+        <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 class="text-2xl font-semibold text-slate-900">Vendor Comparison Table</h2>
+            <p class="mt-2 text-slate-600">Sort by capability, compliance posture, or cost alignment to evaluate potential partners (REQ-10).</p>
+          </div>
+          <div class="flex items-center gap-3 text-sm text-slate-500">
+            <span class="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1"><span class="inline-block h-2 w-2 rounded-full bg-blue-400"></span>Secure hosting</span>
+            <span class="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1"><span class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>Specialized support</span>
+          </div>
+        </div>
+        <div class="mt-6 overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50">
+              <tr>
+                <th scope="col" class="px-4 py-3 text-left font-semibold text-slate-600">
+                  <button class="sort-trigger flex items-center gap-2" data-sort="name">Vendor<span class="sort-indicator" aria-hidden="true">⇅</span></button>
+                </th>
+                <th scope="col" class="px-4 py-3 text-left font-semibold text-slate-600">
+                  <button class="sort-trigger flex items-center gap-2" data-sort="focus">Focus<span class="sort-indicator" aria-hidden="true">⇅</span></button>
+                </th>
+                <th scope="col" class="px-4 py-3 text-left font-semibold text-slate-600">
+                  <button class="sort-trigger flex items-center gap-2" data-sort="compliance">Compliance<span class="sort-indicator" aria-hidden="true">⇅</span></button>
+                </th>
+                <th scope="col" class="px-4 py-3 text-left font-semibold text-slate-600">
+                  <button class="sort-trigger flex items-center gap-2" data-sort="cost">Cost Tier<span class="sort-indicator" aria-hidden="true">⇅</span></button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="vendor-table" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey" class="scroll-mt-24">
+      <div class="grid gap-8 md:grid-cols-[0.7fr_1.3fr]">
+        <div class="rounded-3xl bg-white p-8 shadow-lg">
+          <h2 class="text-2xl font-semibold text-slate-900">User Journey Flowchart</h2>
+          <p class="mt-2 text-slate-600">Interactive hover reveals motion cues per milestone to illustrate emotional resonance (REQ-11).</p>
+          <p class="mt-4 text-sm text-slate-600">Hover over each step to animate progress. Flow demonstrates a mindful pathway from discovery to sustained support.</p>
+        </div>
+        <div class="rounded-3xl bg-gradient-to-br from-blue-100 via-indigo-100 to-emerald-100 p-8 shadow-inner">
+          <div class="grid gap-6 md:grid-cols-2">
+            <article class="flow-step group rounded-2xl border border-blue-100 bg-white p-5 shadow-sm transition-transform">
+              <h3 class="text-sm font-semibold text-blue-600">Discovery</h3>
+              <p class="mt-2 text-sm text-slate-600">Targeted campaign leads to landing page with empathetic storytelling.</p>
+              <div class="mt-4 flex items-center justify-between text-xs text-slate-500"><span>Stage 01</span><span class="rounded-full bg-blue-50 px-2 py-1 text-blue-500 transition group-hover:bg-blue-500 group-hover:text-white">Awareness</span></div>
+            </article>
+            <article class="flow-step group rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm transition-transform">
+              <h3 class="text-sm font-semibold text-emerald-600">Engagement</h3>
+              <p class="mt-2 text-sm text-slate-600">AI assistant welcomes visitor, contextualizes non-clinical guidance.</p>
+              <div class="mt-4 flex items-center justify-between text-xs text-slate-500"><span>Stage 02</span><span class="rounded-full bg-emerald-50 px-2 py-1 text-emerald-500 transition group-hover:bg-emerald-500 group-hover:text-white">Inspiration</span></div>
+            </article>
+            <article class="flow-step group rounded-2xl border border-amber-100 bg-white p-5 shadow-sm transition-transform">
+              <h3 class="text-sm font-semibold text-amber-600">Self-Reflection</h3>
+              <p class="mt-2 text-sm text-slate-600">Quiz offers gentle prompt; chart renders mood snapshot with a supportive tone.</p>
+              <div class="mt-4 flex items-center justify-between text-xs text-slate-500"><span>Stage 03</span><span class="rounded-full bg-amber-50 px-2 py-1 text-amber-500 transition group-hover:bg-amber-500 group-hover:text-white">Insight</span></div>
+            </article>
+            <article class="flow-step group rounded-2xl border border-purple-100 bg-white p-5 shadow-sm transition-transform">
+              <h3 class="text-sm font-semibold text-purple-600">Care Navigation</h3>
+              <p class="mt-2 text-sm text-slate-600">Directory surfaces trusted pathways, linking to respected providers.</p>
+              <div class="mt-4 flex items-center justify-between text-xs text-slate-500"><span>Stage 04</span><span class="rounded-full bg-purple-50 px-2 py-1 text-purple-500 transition group-hover:bg-purple-500 group-hover:text-white">Action</span></div>
+            </article>
+            <article class="flow-step group rounded-2xl border border-rose-100 bg-white p-5 shadow-sm transition-transform">
+              <h3 class="text-sm font-semibold text-rose-600">Compliance Confidence</h3>
+              <p class="mt-2 text-sm text-slate-600">Stakeholders explore layered compliance blueprint to de-risk deployments.</p>
+              <div class="mt-4 flex items-center justify-between text-xs text-slate-500"><span>Stage 05</span><span class="rounded-full bg-rose-50 px-2 py-1 text-rose-500 transition group-hover:bg-rose-500 group-hover:text-white">Trust</span></div>
+            </article>
+            <article class="flow-step group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-transform">
+              <h3 class="text-sm font-semibold text-slate-700">Sustained Support</h3>
+              <p class="mt-2 text-sm text-slate-600">Feedback loop encourages iteration and future integration planning.</p>
+              <div class="mt-4 flex items-center justify-between text-xs text-slate-500"><span>Stage 06</span><span class="rounded-full bg-slate-100 px-2 py-1 text-slate-600 transition group-hover:bg-slate-600 group-hover:text-white">Growth</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white/90 py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-center text-sm text-slate-500 md:flex-row md:text-left">
+      <p>&copy; <span id="current-year"></span> MindWell Prototype. Concept by Aniket Chowdhury. Non-clinical educational tool.</p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="https://abyssalcoder.github.io/AbyssalCoder" target="_blank" rel="noopener" class="hover:text-blue-500">Portfolio</a>
+        <a href="#" class="hover:text-blue-500" id="download-srs">Download SRS</a>
+        <a href="#assistant" class="hover:text-blue-500">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
